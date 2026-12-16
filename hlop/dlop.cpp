@@ -492,6 +492,12 @@ void Dlop::init_from_pyrope(std::string_view orig_txt) {
     return true;
   };
 
+  // The caller supplies the destination width. Until then every bit,
+  // including those above the first word, is independently unknown.
+  if (orig_txt == "0b?") {
+    init_from_binary("?", false);
+    return;
+  }
   if (eq_ci(orig_txt, "true")) {
     init_bool(true);
     return;
@@ -570,7 +576,7 @@ void Dlop::init_from_pyrope(std::string_view orig_txt) {
           return;
         }
       } else {
-        // No explicit sign. Binary literals MUST be explicit about their
+        // No explicit sign. Binary patterns must be explicit about their
         // signedness — `0b…` is no longer accepted; use `0ub…` (unsigned) or
         // `0sb…` (signed). Other bases (hex/decimal/octal) stay unsigned by
         // default.

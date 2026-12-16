@@ -1512,6 +1512,19 @@ TEST_F(Dlop_test, bit_test_on_nil_does_not_read_oob) {
   EXPECT_FALSE(n->unknown_bit_test(99));
 }
 
+TEST_F(Dlop_test, destination_fill) {
+  const auto& fill = Dlop::from_pyrope_cached("0b?");
+  ASSERT_TRUE(fill.has_unknowns());
+  EXPECT_TRUE(fill.unknown_bit_test(0));
+  EXPECT_TRUE(fill.unknown_bit_test(137));
+  const auto bounded = fill.and_op(*Dlop::get_mask_value(137));
+  EXPECT_TRUE(bounded->unknown_bit_test(136));
+  EXPECT_FALSE(bounded->unknown_bit_test(137));
+  for (auto spelling : {"0b1", "0b??", "0b10?", "0B?", "-0b?"}) {
+    EXPECT_THROW(Dlop::from_pyrope(spelling), std::runtime_error);
+  }
+}
+
 // The signed/unsigned binary prefixes are the full 0sb / 0ub. A bare/short 0s or
 // 0u must error cleanly, not read the base char past the string_view. The views
 // below exclude the 'b' that continues in the backing buffer, exercising the
