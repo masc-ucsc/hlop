@@ -22,9 +22,9 @@ bazel_dep(name = "iassert", version = "0.1.1")
 
 archive_override(
     module_name = "iassert",
-    integrity = "sha256-sMOp2bzYfLhVMYfFoliGIXKHAi3bZpTVTSD+2oXjMp8=",
-    strip_prefix = "iassert-0460fbd8405a96b3615be425df9066eba835fcf0",
+    integrity = "sha256-UdXsrNh06QH6PoOAyTxlD1HDyj1g3oZyRJcnY4/4ed0=",
+    strip_prefix = "iassert-5ad1ddb96d9ecce9f5269ce4b89ef1fa6d727a39",
     urls = [
-        "https://github.com/masc-ucsc/iassert/archive/0460fbd8405a96b3615be425df9066eba835fcf0.zip",
+        "https://github.com/masc-ucsc/iassert/archive/5ad1ddb96d9ecce9f5269ce4b89ef1fa6d727a39.zip",
     ],
 )
